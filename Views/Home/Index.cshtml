@@ -1,0 +1,83 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">FinTrack Dashboard</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">Total Income</h5>
+                    <h2>$@ViewBag.TotalIncome.ToString("N2")</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h5 class="card-title">Total Expenses</h5>
+                    <h2>$@ViewBag.TotalExpense.ToString("N2")</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white @(ViewBag.Balance >= 0 ? "bg-primary" : "bg-warning")">
+                <div class="card-body">
+                    <h5 class="card-title">Balance</h5>
+                    <h2>$@ViewBag.Balance.ToString("N2")</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Recent Transactions</h5>
+                    <a href="@Url.Action("Index", "Transactions")" class="btn btn-sm btn-primary">View All</a>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.RecentTransactions.Count > 0)
+                    {
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var transaction in ViewBag.RecentTransactions)
+                                {
+                                    <tr>
+                                        <td>@transaction.Date.ToString("MMM dd, yyyy")</td>
+                                        <td>@transaction.Description</td>
+                                        <td>@transaction.Category</td>
+                                        <td>
+                                            <span class="badge @(transaction.Type == FinTrack.Models.TransactionType.Income ? "bg-success" : "bg-danger")">
+                                                @transaction.Type
+                                            </span>
+                                        </td>
+                                        <td class="@(transaction.Type == FinTrack.Models.TransactionType.Income ? "text-success" : "text-danger")">
+                                            @(transaction.Type == FinTrack.Models.TransactionType.Income ? "+" : "-")$@transaction.Amount.ToString("N2")
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No transactions yet. <a href="@Url.Action("Create", "Transactions")">Add your first transaction</a></p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
